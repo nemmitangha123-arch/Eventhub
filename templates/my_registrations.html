@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}My Registrations - EventHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-clipboard-list"></i> My Registrations</h1>
+    <p>View your event registrations</p>
+</div>
+
+<div class="container">
+    {% if registrations %}
+        <div class="registration-list">
+            {% for reg in registrations %}
+                <div class="registration-card">
+                    <div class="registration-info">
+                        <h4><i class="fas fa-calendar"></i> {{ reg.title }}</h4>
+                        <p><i class="fas fa-clock"></i> {{ reg.event_date }}</p>
+                        <p><i class="fas fa-clipboard-check"></i> Mode: {{ reg.registration_mode }}</p>
+                    </div>
+                    <div>
+                        <span class="badge badge-{{ 'success' if reg.status == 'approved' else ('warning' if reg.status == 'pending' else 'danger') }}">
+                            {{ reg.status }}
+                        </span>
+                        <p style="font-size: 0.8rem; color: var(--gray-color); margin-top: 0.5rem;">
+                            Registered: {{ reg.registered_at }}
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-calendar-times"></i>
+            <h3>No Registrations</h3>
+            <p>You haven't registered for any events yet.</p>
+            <a href="{{ url_for('participant_events') }}" class="btn btn-primary">
+                <i class="fas fa-search"></i> Browse Events
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

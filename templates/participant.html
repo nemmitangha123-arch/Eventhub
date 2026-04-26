@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Events - EventHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-calendar-alt"></i> Available Events</h1>
+    <p>Browse and register for events</p>
+</div>
+
+<div class="container">
+    {% if events %}
+        <div class="events-grid">
+            {% for event in events %}
+                <div class="event-card">
+                    <div class="event-header">
+                        <h3>{{ event.title }}</h3>
+                        <span class="badge badge-{{ 'success' if event.registration_mode == 'Open' else 'warning' }}">
+                            {{ event.registration_mode }}
+                        </span>
+                    </div>
+                    <div class="event-body">
+                        <p class="event-description">{{ event.description or 'No description available' }}</p>
+                        <div class="event-details">
+                            <p><i class="fas fa-calendar"></i> {{ event.event_date }}</p>
+                            <p><i class="fas fa-users"></i> {{ event.approved_count }}/{{ event.capacity }} registered</p>
+                        </div>
+                        <div class="event-status">
+                            {% if event.my_status == 'approved' %}
+                                <span class="status-badge status-approved">
+                                    <i class="fas fa-check-circle"></i> Registered
+                                </span>
+                            {% elif event.my_status == 'pending' %}
+                                <span class="status-badge status-pending">
+                                    <i class="fas fa-clock"></i> Pending Approval
+                                </span>
+                            {% elif event.my_status == 'rejected' %}
+                                <span class="status-badge status-rejected">
+                                    <i class="fas fa-times-circle"></i> Registration Rejected
+                                </span>
+                            {% elif event.approved_count >= event.capacity %}
+                                <span class="status-badge status-full">
+                                    <i class="fas fa-ban"></i> Event Full
+                                </span>
+                            {% else %}
+                                <form method="POST" action="{{ url_for('register_for_event', event_id=event.id) }}">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-user-plus"></i> Register
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-calendar-times"></i>
+            <h3>No Events Available</h3>
+            <p>There are no upcoming events at the moment. Check back later!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

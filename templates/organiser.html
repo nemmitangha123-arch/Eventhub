@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Organizer - EventHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-user-tie"></i> Organizer Portal</h1>
+    <p>Create and manage your events</p>
+</div>
+
+<div class="container">
+    <!-- Create Event Form -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-plus-circle"></i> Create New Event</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST" class="form">
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Event Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter event title" required>
+                </div>
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="description" name="description" placeholder="Enter event description" rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event_date"><i class="fas fa-calendar"></i> Event Date</label>
+                        <input type="date" id="event_date" name="event_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="capacity"><i class="fas fa-users"></i> Capacity</label>
+                        <input type="number" id="capacity" name="capacity" placeholder="Max participants" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registration_mode"><i class="fas fa-clipboard-check"></i> Registration Mode</label>
+                    <select id="registration_mode" name="registration_mode" required>
+                        <option value="Open">Open - Auto approve</option>
+                        <option value="Approval">Approval - Manual review</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Event
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

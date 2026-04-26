@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Event - EventHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-plus-circle"></i> Create New Event</h1>
+    <p>Fill in the details to create your event</p>
+</div>
+
+<div class="container">
+    <div class="card" style="max-width: 700px; margin: 0 auto;">
+        <div class="card-body">
+            <form method="POST" class="form">
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Event Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter event title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="description" name="description" placeholder="Describe your event..." rows="4"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event_date"><i class="fas fa-calendar"></i> Event Date</label>
+                        <input type="date" id="event_date" name="event_date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="capacity"><i class="fas fa-users"></i> Capacity</label>
+                        <input type="number" id="capacity" name="capacity" placeholder="Maximum participants" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registration_mode"><i class="fas fa-clipboard-check"></i> Registration Mode</label>
+                    <select id="registration_mode" name="registration_mode" required>
+                        <option value="Open">Open - Auto approve registrations</option>
+                        <option value="Approval">Approval - Manually review registrations</option>
+                    </select>
+                    <small style="color: var(--gray-color); margin-top: 0.5rem; display: block;">
+                        <i class="fas fa-info-circle"></i> 
+                        Open mode: Registrations are automatically approved<br>
+                        Approval mode: You need to approve each registration manually
+                    </small>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Event
+                    </button>
+                    <a href="{{ url_for('organizer_dashboard') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
